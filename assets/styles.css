@@ -86,3 +86,6 @@ html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] .logo{l
 html[dir="rtl"] .pill,html[dir="rtl"] .field label{letter-spacing:0;text-transform:none;font-size:11.5px}
 html[dir="rtl"] .toggle:after{left:auto;right:3px}
 html[dir="rtl"] .toggle.on:after{left:auto;right:21px}
+.step__b .pill{align-self:flex-start}
+.step__b details{width:100%}
+.step__b .chip{align-self:flex-start}
