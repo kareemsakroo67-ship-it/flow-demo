@@ -56,7 +56,8 @@ function setLang(l){L=l;S.set('lang',l);document.documentElement.lang=l;document
 
 function connectors(){let c=S.get('conn',null);if(!c){c={};CONNECTORS.forEach(x=>c[x.id]=true);S.set('conn',c)}return c}
 function saveConn(c){S.set('conn',c)}
-function runs(){let r=S.get('runs',null);if(!r||!r.length||r[0].steps===undefined){r=JSON.parse(JSON.stringify(RUNS));S.set('runs',r)}return r}
+function runs(){let r=S.get('runs',null);if(!r||!r.length||r[0].steps===undefined){r=JSON.parse(JSON.stringify(RUNS));S.set('runs',r)}
+  r.forEach(x=>{if(typeof x.payload==='string'){const src=(PAYLOADS[x.payload]||LEADS[x.payload]);x.payload=src?JSON.parse(JSON.stringify(src.body)):{}}});return r}
 function saveRuns(r){S.set('runs',r)}
 function wf(id){return WORKFLOWS.find(w=>w.id===id)}
 function conn(id){return CONNECTORS.find(c=>c.id===id)}
